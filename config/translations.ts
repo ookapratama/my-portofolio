@@ -12,6 +12,14 @@ const en = {
     dashboard: "Dashboard",
     more: "More",
   },
+  shell: {
+    skip: "Skip to content",
+    commandLabel: "Command prompt",
+    commandHint: "type 'help' or press / to focus",
+    switchLanguage: "Switch language to Indonesian (current: English)",
+    switchTheme: "Switch color theme",
+    newTab: "(opens in new tab)",
+  },
   hero: {
     greeting:
       "Explore my code space, and let’s build something amazing together.",
@@ -20,9 +28,66 @@ const en = {
     ctaDashboard: "Dashboard",
     ctaContact: "Contact",
   },
+  terminal: {
+    tip: "tip: use the tabs above, or type a command. try 'help'",
+    placeholder: "type 'help'",
+    printed: "Output printed",
+  },
+  errors: {
+    notFoundTitle: "404: command not found",
+    notFoundDesc: "That page does not exist.",
+    errorTitle: "error: something went wrong",
+    errorDesc: "An unexpected error occurred. You can try again.",
+    retry: "retry",
+    home: "back to home",
+  },
+  github: {
+    statsTitle: "Stats",
+    activityTitle: "Activity",
+    reposTitle: "Recent repositories",
+    total: "total",
+    totalSuffix: "contributions in the last year",
+    thisWeek: "this week",
+    streak: "streak",
+    current: "current",
+    longest: "longest",
+    days: "days",
+    bestDay: "best day",
+    average: "average",
+    perDay: "/ day",
+    less: "less",
+    more: "more",
+    heatmapLabel: "Contribution heatmap",
+    unavailable: "github data is unavailable right now. try again later.",
+    noRepos: "no public repositories to show.",
+    viewProfile: "view profile on github",
+  },
+  work: {
+    back: "back to work",
+    source: "source",
+    live: "live",
+    description: "Description",
+    pages: "Pages",
+    empty: "no projects yet",
+  },
+  home: {
+    role: "Developer — backend, machine learning, automation",
+    tagline:
+      "I build Laravel systems, React Native (AR) apps, and machine learning solutions with clean, efficient architecture.",
+    learningTitle: "Currently learning",
+    linksTitle: "Links",
+    exploreTitle: "Explore",
+    explore: {
+      about: "story, career, education",
+      work: "selected projects",
+      github: "contribution activity",
+      contact: "get in touch",
+    },
+  },
   sections: {
     skillsTitle: "Currently Learning",
-    skillsDesc: "Technologies and tools I'm actively focused on learning right now.",
+    skillsDesc:
+      "Technologies and tools I'm actively focused on learning right now.",
     expTitle: "Project Experience",
     expDesc:
       "My development journey — from building ideas to making an impact.",
@@ -38,6 +103,7 @@ const en = {
   contact: {
     title: "Get in Touch",
     desc: "Let's connect and explore collaborations.",
+    direct: "Or reach me directly",
     githubCard: {
       title: "Interested in the code?",
       desc: "This project is open source. Explore the code on GitHub.",
@@ -58,8 +124,7 @@ const en = {
       successDesc:
         "Your message has been received! I appreciate your contact and will get back to you shortly.",
       errorTitle: "Something went wrong",
-      errorDesc:
-        "We couldn't send your message. Please try again in a moment.",
+      errorDesc: "We couldn't send your message. Please try again in a moment.",
       validation: {
         nameMin: "Name must contain at least 3 characters.",
         emailInvalid: "Please enter a valid email.",
@@ -115,6 +180,7 @@ const en = {
     educationDesc: "My educational journey.",
     orgDesc: "My organizational experience.",
     certDesc: "My professional certifications & credentials.",
+    credential: "credential",
   },
   footer: {
     rights: "All rights reserved.",
@@ -135,6 +201,14 @@ export const translations: Record<Language, Translations> = {
       dashboard: "Dashboard",
       more: "Lainnya",
     },
+    shell: {
+      skip: "Lewati ke konten",
+      commandLabel: "Command prompt",
+      commandHint: "ketik 'help' atau tekan / untuk fokus",
+      switchLanguage: "Ganti bahasa ke English (sekarang: Indonesia)",
+      switchTheme: "Ganti tema warna",
+      newTab: "(buka di tab baru)",
+    },
     hero: {
       greeting:
         "Jelajahi ruang kode saya, dan mari bangun sesuatu yang luar biasa bersama.",
@@ -143,9 +217,66 @@ export const translations: Record<Language, Translations> = {
       ctaDashboard: "Dashboard",
       ctaContact: "Kontak",
     },
+    terminal: {
+      tip: "tips: pakai tab di atas, atau ketik perintah. coba 'help'",
+      placeholder: "ketik 'help'",
+      printed: "Output ditampilkan",
+    },
+    errors: {
+      notFoundTitle: "404: perintah tidak ditemukan",
+      notFoundDesc: "Halaman itu tidak ada.",
+      errorTitle: "error: terjadi kesalahan",
+      errorDesc: "Terjadi kesalahan tak terduga. Anda bisa mencoba lagi.",
+      retry: "coba lagi",
+      home: "kembali ke beranda",
+    },
+    github: {
+      statsTitle: "Statistik",
+      activityTitle: "Aktivitas",
+      reposTitle: "Repositori terbaru",
+      total: "total",
+      totalSuffix: "kontribusi dalam setahun terakhir",
+      thisWeek: "minggu ini",
+      streak: "streak",
+      current: "sekarang",
+      longest: "terpanjang",
+      days: "hari",
+      bestDay: "hari terbaik",
+      average: "rata-rata",
+      perDay: "/ hari",
+      less: "sedikit",
+      more: "banyak",
+      heatmapLabel: "Heatmap kontribusi",
+      unavailable: "data github sedang tidak tersedia. coba lagi nanti.",
+      noRepos: "tidak ada repositori publik untuk ditampilkan.",
+      viewProfile: "lihat profil di github",
+    },
+    work: {
+      back: "kembali ke work",
+      source: "kode sumber",
+      live: "live",
+      description: "Deskripsi",
+      pages: "Halaman",
+      empty: "belum ada proyek",
+    },
+    home: {
+      role: "Developer — backend, machine learning, otomasi",
+      tagline:
+        "Saya membangun sistem Laravel, aplikasi React Native (AR), dan solusi machine learning dengan arsitektur yang bersih dan efisien.",
+      learningTitle: "Sedang dipelajari",
+      linksTitle: "Tautan",
+      exploreTitle: "Jelajahi",
+      explore: {
+        about: "cerita, karier, pendidikan",
+        work: "proyek pilihan",
+        github: "aktivitas kontribusi",
+        contact: "hubungi saya",
+      },
+    },
     sections: {
       skillsTitle: "Sedang Dipelajari",
-      skillsDesc: "Teknologi dan tools yang sedang aktif saya pelajari dan fokuskan saat ini.",
+      skillsDesc:
+        "Teknologi dan tools yang sedang aktif saya pelajari dan fokuskan saat ini.",
       expTitle: "Pengalaman Proyek",
       expDesc:
         "Perjalanan pengembangan saya — dari ide hingga memberikan dampak nyata.",
@@ -161,6 +292,7 @@ export const translations: Record<Language, Translations> = {
     contact: {
       title: "Hubungi Saya",
       desc: "Mari terhubung dan jelajahi peluang kolaborasi.",
+      direct: "Atau hubungi saya langsung",
       githubCard: {
         title: "Tertarik dengan kodenya?",
         desc: "Proyek ini bersifat open source. Jelajahi kodenya di GitHub.",
@@ -237,6 +369,7 @@ export const translations: Record<Language, Translations> = {
       educationDesc: "Riwayat pendidikan saya.",
       orgDesc: "Pengalaman berorganisasi saya.",
       certDesc: "Sertifikasi dan kredensial profesional saya.",
+      credential: "kredensial",
     },
     footer: {
       rights: "Hak cipta dilindungi.",

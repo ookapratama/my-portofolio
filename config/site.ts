@@ -5,6 +5,7 @@ export const siteConfig = {
   description:
     "Ooka Pratama's Professional Portfolio - Developer experienced in building Laravel systems, React Native (AR) mobile apps, and Machine Learning solutions. Focused on clean, efficient, and high-performance code architecture.",
   url: "https://ooka.my.id",
+  resumeUrl: "https://bit.ly/ooka-cv",
   links: {
     instagram: "https://instagram.com/ookapratama_",
     github: "https://github.com/ookapratama",
