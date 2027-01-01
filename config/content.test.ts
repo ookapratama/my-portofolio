@@ -2,12 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import { careerExperiences } from "@/config/career";
 import { Experiences } from "@/config/experience";
-import { currentlyLearning } from "@/config/learning";
-import { getProfileRows } from "@/config/profile";
 import { siteConfig } from "@/config/site";
 import { SocialLinks } from "@/config/socials";
 import { translations } from "@/config/translations";
-import { ROUTES } from "@/lib/terminal";
 
 describe("projects data", () => {
   it("uses unique, URL-safe ids", () => {
@@ -62,43 +59,11 @@ describe("links", () => {
     expect(siteConfig.resumeUrl).toMatch(/^https:\/\//);
   });
 
-  it("internal career links point at real pages", () => {
-    const pages = new Set(Object.values(ROUTES));
-
+  it("internal career links point at the landing page", () => {
     for (const item of careerExperiences) {
       if (item.companyUrl?.startsWith("/")) {
-        expect(pages.has(item.companyUrl)).toBe(true);
+        expect(item.companyUrl).toBe("/#projects");
       }
-    }
-  });
-});
-
-describe("profile panel", () => {
-  it("lists the facts a visitor needs and no uptime counter", () => {
-    const keys = getProfileRows().map((row) => row.key);
-
-    expect(keys).toEqual([
-      "Name",
-      "Role",
-      "Focus",
-      "Stack",
-      "Learning",
-      "Location",
-    ]);
-    expect(keys).not.toContain("Uptime");
-  });
-
-  it("shows the learning list from config", () => {
-    const rows = getProfileRows();
-
-    expect(rows.find((row) => row.key === "Learning")?.value).toBe(
-      currentlyLearning.join(" · "),
-    );
-  });
-
-  it("has a non-empty value for every row", () => {
-    for (const row of getProfileRows()) {
-      expect(row.value.trim().length).toBeGreaterThan(0);
     }
   });
 });
@@ -115,6 +80,10 @@ describe("translations", () => {
     expect(keysOf(translations.id).sort()).toEqual(
       keysOf(translations.en).sort(),
     );
+  });
+
+  it("has no em-dash in any copy", () => {
+    expect(JSON.stringify(translations)).not.toContain("\u2014");
   });
 
   it("has no empty strings", () => {

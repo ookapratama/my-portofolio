@@ -7,19 +7,22 @@ import { cn } from "@/lib/utils";
 interface SectionProps {
   title: string;
   children: ReactNode;
+  id?: string;
   className?: string;
 }
 
-// The heading id is generated, so the same section can be printed more than
-// once on a page (e.g. running a terminal command twice) without duplicate ids.
-export function Section({ title, children, className }: SectionProps) {
+export function Section({ title, children, id, className }: SectionProps) {
   const headingId = useId();
 
   return (
-    <section aria-labelledby={headingId} className={cn("mt-10", className)}>
-      <h2 id={headingId} className="mb-3 font-medium">
-        <span aria-hidden="true" className="mr-2 select-none text-primary">
-          ##
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={cn("mt-16 scroll-mt-4", className)}
+    >
+      <h2 id={headingId} className="mb-6 font-pixel text-2xl">
+        <span aria-hidden="true" className="mr-2 select-none">
+          {">"}
         </span>
         {title}
       </h2>

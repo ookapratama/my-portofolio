@@ -1,8 +1,6 @@
 export interface NavItem {
-  title: string;
+  key: "projects" | "experience" | "contact";
   href: string;
-  cmd: string;
-  disabled?: boolean;
 }
 
 export interface RoutesConfig {
@@ -11,25 +9,8 @@ export interface RoutesConfig {
 
 export const routesConfig: RoutesConfig = {
   mainNav: [
-    {
-      title: "About Me",
-      href: "/about",
-      cmd: "about",
-    },
-    {
-      title: "Work",
-      href: "/work",
-      cmd: "work",
-    },
-    {
-      title: "GitHub",
-      href: "/github",
-      cmd: "github",
-    },
-    {
-      title: "Contact",
-      href: "/contact",
-      cmd: "contact",
-    },
+    { key: "projects", href: "/#projects" },
+    { key: "experience", href: "/#experience" },
+    { key: "contact", href: "/#contact" },
   ],
 };

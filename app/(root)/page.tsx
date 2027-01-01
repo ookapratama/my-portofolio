@@ -1,11 +1,11 @@
 import { Metadata } from "next";
 import Script from "next/script";
 
-import { HomeTerminal } from "@/components/terminal/home-terminal";
+import { ContactSection } from "@/components/terminal/contact-section";
+import { ExperienceSection } from "@/components/terminal/experience-section";
+import { Hero } from "@/components/terminal/hero";
+import { ProjectsSection } from "@/components/terminal/projects-section";
 import { siteConfig } from "@/config/site";
-import { getGithubSnapshot } from "@/lib/github-snapshot";
-
-export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: `Ooka Pratama | Developer Portfolio`,
@@ -31,9 +31,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function IndexPage() {
-  const { calendar, repos } = await getGithubSnapshot();
-
+export default function IndexPage() {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -73,7 +71,10 @@ export default async function IndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
-      <HomeTerminal calendar={calendar} repos={repos} />
+      <Hero />
+      <ProjectsSection />
+      <ExperienceSection />
+      <ContactSection />
     </>
   );
 }

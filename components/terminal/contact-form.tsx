@@ -13,7 +13,7 @@ const SUBMIT_TIMEOUT_MS = 15_000;
 type Status = { kind: "success" | "error"; text: string } | null;
 
 const FIELD =
-  "w-full border border-input bg-transparent px-3 py-2 text-[16px] placeholder:text-muted-foreground focus-visible:border-primary";
+  "min-h-[44px] w-full rounded-none border-2 border-input bg-transparent px-3 py-2 text-base placeholder:text-muted-foreground focus-visible:border-primary";
 
 export function ContactForm() {
   const { language } = useLanguageStore();
@@ -27,11 +27,6 @@ export function ContactForm() {
         name: z.string().min(3, { message: t.validation.nameMin }),
         email: z.string().email(t.validation.emailInvalid),
         message: z.string().min(10, { message: t.validation.messageMin }),
-        social: z
-          .string()
-          .url(t.validation.socialInvalid)
-          .optional()
-          .or(z.literal("")),
       }),
     [t],
   );
@@ -45,7 +40,7 @@ export function ContactForm() {
     formState: { errors, isSubmitting },
   } = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", message: "", social: "" },
+    defaultValues: { name: "", email: "", message: "" },
   });
 
   async function onSubmit(values: Values) {
@@ -95,13 +90,13 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="mt-4 max-w-prose space-y-5"
+      className="max-w-prose space-y-6"
     >
       {fields.map((field) => (
         <div key={field.name}>
           <label
             htmlFor={`${uid}-${field.name}`}
-            className="mb-1 block text-muted-foreground"
+            className="mb-1 block font-pixel text-sm"
           >
             {field.label}:
           </label>
@@ -131,7 +126,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor={`${uid}-message`}
-          className="mb-1 block text-muted-foreground"
+          className="mb-1 block font-pixel text-sm"
         >
           {t.message}:
         </label>
@@ -151,36 +146,12 @@ export function ContactForm() {
         )}
       </div>
 
-      <div>
-        <label
-          htmlFor={`${uid}-social`}
-          className="mb-1 block text-muted-foreground"
-        >
-          {t.social}:
-        </label>
-        <input
-          id={`${uid}-social`}
-          type="url"
-          autoComplete="url"
-          placeholder={t.socialPlaceholder}
-          aria-invalid={!!errors.social}
-          aria-describedby={errors.social ? `${uid}-social-error` : undefined}
-          className={FIELD}
-          {...register("social")}
-        />
-        {errors.social && (
-          <p id={`${uid}-social-error`} className="mt-1 text-destructive">
-            error: {errors.social.message}
-          </p>
-        )}
-      </div>
-
       <button
         type="submit"
         disabled={isSubmitting}
-        className="border border-primary px-4 py-2 text-primary hover:bg-primary hover:text-primary-foreground disabled:opacity-60"
+        className="btn"
       >
-        [{isSubmitting ? t.submitting : t.submit}]
+        {isSubmitting ? t.submitting : t.submit}
       </button>
 
       <div role="status" aria-live="polite">

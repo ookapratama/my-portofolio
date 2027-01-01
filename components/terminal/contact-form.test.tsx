@@ -25,7 +25,7 @@ async function fillValid(user: ReturnType<typeof userEvent.setup>) {
 }
 
 const submit = (user: ReturnType<typeof userEvent.setup>) =>
-  user.click(screen.getByRole("button", { name: "[Submit]" }));
+  user.click(screen.getByRole("button", { name: "Submit" }));
 
 describe("ContactForm: validation", () => {
   it("shows an error for every invalid field and sends nothing", async () => {
@@ -54,34 +54,25 @@ describe("ContactForm: validation", () => {
     );
   });
 
-  it("rejects a malformed email and a malformed social link", async () => {
+  it("rejects a malformed email", async () => {
     const user = userEvent.setup();
     render(<ContactForm />);
-    await user.type(screen.getByLabelText("Name:"), "Ooka");
+    await fillValid(user);
+    await user.clear(screen.getByLabelText("Email:"));
     await user.type(screen.getByLabelText("Email:"), "not-an-email");
-    await user.type(
-      screen.getByLabelText("Message:"),
-      "Hello, I like your work.",
-    );
-    await user.type(screen.getByLabelText("Social (optional):"), "nope");
     await submit(user);
 
     const t = translations.en.contact.form.validation;
     expect(
       await screen.findByText(`error: ${t.emailInvalid}`),
     ).toBeInTheDocument();
-    expect(screen.getByText(`error: ${t.socialInvalid}`)).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("treats the social field as optional", async () => {
-    fetchMock.mockResolvedValue({ status: 200 });
-    const user = userEvent.setup();
+  it("has no social field", () => {
     render(<ContactForm />);
-    await fillValid(user);
-    await submit(user);
 
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    expect(screen.queryByLabelText(/social/i)).not.toBeInTheDocument();
   });
 
   it("uses email-friendly input attributes", () => {
@@ -109,7 +100,6 @@ describe("ContactForm: submitting", () => {
       name: "Ooka",
       email: "ooka@example.com",
       message: "Hello, I like your work.",
-      social: "",
     });
 
     expect(
@@ -162,12 +152,12 @@ describe("ContactForm: submitting", () => {
     await fillValid(user);
     await submit(user);
 
-    const sending = await screen.findByRole("button", { name: "[Sending...]" });
+    const sending = await screen.findByRole("button", { name: "Sending..." });
     expect(sending).toBeDisabled();
 
     finish({ status: 200 });
     expect(
-      await screen.findByRole("button", { name: "[Submit]" }),
+      await screen.findByRole("button", { name: "Submit" }),
     ).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
@@ -189,7 +179,7 @@ describe("ContactForm: submitting", () => {
       render(<ContactForm />);
       await fillValid(user);
       await submit(user);
-      await screen.findByRole("button", { name: "[Sending...]" });
+      await screen.findByRole("button", { name: "Sending..." });
 
       await vi.advanceTimersByTimeAsync(15_000);
 
@@ -199,7 +189,7 @@ describe("ContactForm: submitting", () => {
           `error: ${translations.en.contact.form.errorDesc}`,
         ),
       ).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: "[Submit]" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "Submit" })).toBeEnabled();
       expect(screen.getByLabelText("Name:")).toHaveValue("Ooka");
     } finally {
       vi.useRealTimers();
@@ -247,7 +237,7 @@ describe("ContactForm: language", () => {
     render(<ContactForm />);
 
     expect(screen.getByLabelText("Nama:")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "[Kirim]" }));
+    await user.click(screen.getByRole("button", { name: "Kirim" }));
     expect(
       await screen.findByText(
         `error: ${translations.id.contact.form.validation.nameMin}`,

@@ -9,10 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { path: "", priority: 1.0 },
-    { path: "/about", priority: 0.9 },
-    { path: "/work", priority: 0.8 },
-    { path: "/github", priority: 0.7 },
-    { path: "/contact", priority: 0.7 },
     { path: "/resume", priority: 0.7 },
   ].map(({ path, priority }) => ({
     url: `${baseUrl}${path}`,

@@ -52,6 +52,15 @@ describe("POST /api/contact", () => {
     expect(await res.json()).toBe("Success!");
   });
 
+  it("should accept a submission without the social field", async () => {
+    vi.mocked(fetch).mockResolvedValue({ ok: true } as Response);
+    const { name, email, message } = validBody;
+
+    const res = await POST(postRequest({ name, email, message }));
+
+    expect(res.status).toBe(200);
+  });
+
   it("should return 500 when a required env variable is missing", async () => {
     delete process.env.GOOGLE_FORM_FIELD_ID_SOCIAL;
 

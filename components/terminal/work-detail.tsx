@@ -1,73 +1,101 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode } from "react";
 
 import { useLanguageStore } from "@/app/store/use-language";
 import { ExternalLink } from "@/components/terminal/external-link";
-import { KeyValue } from "@/components/terminal/key-value";
-import { Prompt } from "@/components/terminal/prompt";
 import { Section } from "@/components/terminal/section";
-import { Experiences } from "@/config/experience";
+import { Experiences, type ExperienceInterface } from "@/config/experience";
 import { translations } from "@/config/translations";
-import { formatPeriod } from "@/lib/work";
+import { useCurrentMonth } from "@/hooks/use-current-month";
+import { formatPeriod, projectDuration } from "@/lib/work";
 
 const BULLET = "before:mr-2 before:text-muted-foreground before:content-['-']";
+
+function ProjectLinks({ exp }: { exp: ExperienceInterface }) {
+  const { language } = useLanguageStore();
+  const t = translations[language].work;
+  const links = [
+    { label: t.source, href: exp.githubLink },
+    { label: t.live, href: exp.websiteLink },
+  ];
+
+  return (
+    <div className="mt-4 flex flex-wrap gap-4">
+      {links.map(
+        ({ label, href }) =>
+          href && (
+            <ExternalLink key={label} href={href} className="btn">
+              {label}
+            </ExternalLink>
+          ),
+      )}
+    </div>
+  );
+}
+
+function PageList({ pages }: { pages: ExperienceInterface["pagesInfoArr"] }) {
+  return (
+    <ul className="space-y-4">
+      {pages.map((page) => (
+        <li key={page.title} lang="en">
+          <h3 className="font-pixel text-base">{page.title}</h3>
+          {page.description && (
+            <p className="max-w-prose text-muted-foreground">
+              {page.description}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function BackLink() {
+  const { language } = useLanguageStore();
+
+  return (
+    <Link href="/#projects" className="btn">
+      {translations[language].work.back}
+    </Link>
+  );
+}
 
 export function WorkDetail({ id }: { id: string }) {
   const { language } = useLanguageStore();
   const t = translations[language].work;
-  const present = translations[language].experience.present.toLowerCase();
   const exp = Experiences.find((item) => item.id === id);
+  const currentMonth = useCurrentMonth();
 
   if (!exp) return null;
 
-  const links: { key: string; value: ReactNode }[] = [];
-  if (exp.githubLink) {
-    links.push({
-      key: t.source,
-      value: (
-        <ExternalLink href={exp.githubLink}>{exp.githubLink}</ExternalLink>
-      ),
-    });
-  }
-  if (exp.websiteLink) {
-    links.push({
-      key: t.live,
-      value: (
-        <ExternalLink href={exp.websiteLink}>{exp.websiteLink}</ExternalLink>
-      ),
-    });
-  }
+  const { present, duration } = translations[language].timeline;
+  const total = projectDuration(exp, currentMonth, duration);
 
   return (
     <>
-      <p className="mb-4">
-        <Link href="/work">[{t.back}]</Link>
+      <p className="mb-8">
+        <BackLink />
       </p>
-      <Prompt as="h1" srLabel={exp.companyName}>
-        cat work/{exp.id}.md
-      </Prompt>
-
-      <div className="mt-3">
-        <p className="text-lg font-medium">{exp.companyName}</p>
-        <p className="text-muted-foreground">
-          <time dateTime={exp.startDate.toISOString()}>
-            {formatPeriod(exp, present)}
-          </time>{" "}
-          · {exp.category.join(" · ")}
-        </p>
-      </div>
-
-      {links.length > 0 && <KeyValue className="mt-3" items={links} />}
+      <h1 className="font-pixel text-[32px] leading-tight">
+        {exp.companyName}
+      </h1>
+      <p className="text-muted-foreground">
+        <time dateTime={exp.startDate.toISOString()}>
+          {formatPeriod(exp, present)}
+        </time>
+        {total && ` (${total})`}{" "}
+        · <span lang="en">{exp.category.join(" · ")}</span>
+      </p>
+      <ProjectLinks exp={exp} />
 
       <Section title={t.description}>
-        <div className="max-w-prose space-y-3">
+        <div lang="en" className="max-w-prose space-y-3">
           {exp.descriptionDetails.paragraphs.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
         </div>
-        <ul className="mt-4 max-w-prose">
+        <ul lang="en" className="mt-4 max-w-prose">
           {exp.descriptionDetails.bullets.map((bullet, index) => (
             <li key={index} className={BULLET}>
               {bullet}
@@ -76,29 +104,18 @@ export function WorkDetail({ id }: { id: string }) {
         </ul>
       </Section>
 
-      <Section title={translations[language].experience.techStack}>
+      <Section title={t.techStack}>
         <p>{exp.techStack.join(", ")}</p>
       </Section>
 
       {exp.pagesInfoArr.length > 0 && (
         <Section title={t.pages}>
-          <ul>
-            {exp.pagesInfoArr.map((page) => (
-              <li key={page.title} className="mb-3">
-                <p className="font-medium">{page.title}</p>
-                {page.description && (
-                  <p className="max-w-prose text-muted-foreground">
-                    {page.description}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
+          <PageList pages={exp.pagesInfoArr} />
         </Section>
       )}
 
-      <p className="mt-10">
-        <Link href="/work">[{t.back}]</Link>
+      <p className="mt-12">
+        <BackLink />
       </p>
     </>
   );

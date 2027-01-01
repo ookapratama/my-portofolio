@@ -3,21 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useLanguageStore } from "@/app/store/use-language";
-import { SocialLinks } from "@/config/socials";
 
 import { Shell } from "./shell";
 
-const state = vi.hoisted(() => ({
-  pathname: "/",
-  theme: "dark",
-  push: vi.fn(),
-  setTheme: vi.fn(),
-}));
+const state = vi.hoisted(() => ({ theme: "dark", setTheme: vi.fn() }));
 
-vi.mock("next/navigation", () => ({
-  usePathname: () => state.pathname,
-  useRouter: () => ({ push: state.push }),
-}));
 vi.mock("next-themes", () => ({
   useTheme: () => ({
     resolvedTheme: state.theme,
@@ -25,68 +15,22 @@ vi.mock("next-themes", () => ({
   }),
 }));
 
-const renderAt = (pathname: string) => {
-  state.pathname = pathname;
-  return render(
+const renderShell = () =>
+  render(
     <Shell>
       <p>page body</p>
     </Shell>,
   );
-};
-
-const mainNav = () => screen.getByRole("navigation", { name: "Main" });
 
 beforeEach(() => {
   state.theme = "dark";
-  state.push.mockClear();
   state.setTheme.mockClear();
   useLanguageStore.setState({ language: "en" });
 });
 
-describe("Shell on the landing page", () => {
-  it("shows header tabs and footer, but no second prompt", () => {
-    renderAt("/");
-
-    expect(screen.getByText("page body")).toBeInTheDocument();
-    expect(screen.getByRole("banner")).toBeInTheDocument();
-    expect(mainNav()).toBeInTheDocument();
-    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-    expect(screen.queryByLabelText("Command prompt")).not.toBeInTheDocument();
-  });
-
-  it("marks the home tab as the current page", () => {
-    renderAt("/");
-
-    expect(
-      within(mainNav()).getByRole("link", { name: "[01] home" }),
-    ).toHaveAttribute("aria-current", "page");
-    expect(
-      within(mainNav()).getByRole("link", { name: "[02] about" }),
-    ).not.toHaveAttribute("aria-current");
-  });
-
-  it("exposes a main landmark", () => {
-    renderAt("/");
-
-    expect(screen.getByRole("main")).toHaveAttribute("id", "main");
-  });
-});
-
-describe("Shell on inner pages", () => {
-  it("renders header, navigation, prompt and footer around the page", () => {
-    renderAt("/about");
-
-    expect(screen.getByRole("banner")).toBeInTheDocument();
-    expect(mainNav()).toBeInTheDocument();
-    expect(screen.getByLabelText("Command prompt")).toBeInTheDocument();
-    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-    expect(
-      within(screen.getByRole("main")).getByText("page body"),
-    ).toBeInTheDocument();
-  });
-
-  it("offers a skip link that targets the main landmark", () => {
-    renderAt("/about");
+describe("Shell layout", () => {
+  it("has a skip link that targets the main landmark", () => {
+    renderShell();
 
     expect(
       screen.getByRole("link", { name: "Skip to content" }),
@@ -94,110 +38,54 @@ describe("Shell on inner pages", () => {
     expect(screen.getByRole("main")).toHaveAttribute("id", "main");
   });
 
-  it("has a numbered tab for every section, in order", () => {
-    renderAt("/about");
-    const links = within(mainNav()).getAllByRole("link");
+  it("links to the three sections in order", () => {
+    renderShell();
+    const nav = screen.getByRole("navigation", { name: "Main" });
+    const links = within(nav).getAllByRole("link");
 
-    expect(links.map((link) => link.textContent)).toEqual([
-      "[01] home",
-      "[02] about",
-      "[03] work",
-      "[04] github",
-      "[05] contact",
-    ]);
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
-      "/",
-      "/about",
-      "/work",
-      "/github",
-      "/contact",
+      "/#projects",
+      "/#experience",
+      "/#contact",
     ]);
   });
 
-  it("marks only the current page with aria-current", () => {
-    renderAt("/about");
+  it("opens footer social links safely in a new tab", () => {
+    renderShell();
+    const footer = screen.getByRole("contentinfo");
 
-    expect(
-      within(mainNav()).getByRole("link", { name: "[02] about" }),
-    ).toHaveAttribute("aria-current", "page");
-    expect(
-      within(mainNav()).getByRole("link", { name: "[03] work" }),
-    ).not.toHaveAttribute("aria-current");
-    expect(
-      within(mainNav()).getByRole("link", { name: "[01] home" }),
-    ).not.toHaveAttribute("aria-current");
-  });
-
-  it("keeps the section active on a detail page", () => {
-    renderAt("/work/my-porofolio");
-
-    expect(
-      within(mainNav()).getByRole("link", { name: "[03] work" }),
-    ).toHaveAttribute("aria-current", "page");
-  });
-
-  it("does not treat a similar prefix as the same section", () => {
-    renderAt("/workshop");
-
-    expect(
-      within(mainNav()).getByRole("link", { name: "[03] work" }),
-    ).not.toHaveAttribute("aria-current");
-  });
-
-  it("footer lists every social link and opens them safely in a new tab", () => {
-    renderAt("/about");
-    const links = within(screen.getByRole("contentinfo")).getAllByRole("link");
-
-    expect(links).toHaveLength(SocialLinks.length);
-    for (const link of links) {
+    for (const link of within(footer).getAllByRole("link")) {
       expect(link).toHaveAttribute("target", "_blank");
       expect(link.getAttribute("rel")).toContain("noopener");
-    }
-  });
-
-  it("hides decorative status text from assistive tech", () => {
-    renderAt("/about");
-    const header = screen.getByRole("banner");
-
-    for (const node of [
-      within(header).getByText(/Status:/i),
-      screen.getByText(/Connected to ooka portfolio/i),
-    ]) {
-      expect(node.closest("[aria-hidden='true']")).not.toBeNull();
     }
   });
 });
 
 describe("Shell preferences", () => {
-  it("toggles the theme from dark to light and back", async () => {
+  it.each([
+    ["dark", "light", "dark: switch to light theme"],
+    ["light", "dark", "light: switch to dark theme"],
+  ])("toggles the theme from %s to %s", async (current, next, name) => {
+    state.theme = current;
     const user = userEvent.setup();
-    const { unmount } = renderAt("/about");
-    await user.click(
-      screen.getByRole("button", { name: "Switch color theme" }),
-    );
-    expect(state.setTheme).toHaveBeenLastCalledWith("light");
-    unmount();
+    renderShell();
+    await user.click(screen.getByRole("button", { name }));
 
-    state.theme = "light";
-    renderAt("/about");
-    await user.click(
-      screen.getByRole("button", { name: "Switch color theme" }),
-    );
-    expect(state.setTheme).toHaveBeenLastCalledWith("dark");
+    expect(state.setTheme).toHaveBeenLastCalledWith(next);
   });
 
-  it("switches language and relabels the controls", async () => {
+  it("switches language and relabels the navigation", async () => {
     const user = userEvent.setup();
-    renderAt("/about");
+    renderShell();
     await user.click(
       screen.getByRole("button", {
-        name: "Switch language to Indonesian (current: English)",
+        name: "en: switch language to Indonesian",
       }),
     );
 
-    expect(useLanguageStore.getState().language).toBe("id");
+    expect(screen.getByRole("link", { name: "Proyek" })).toBeInTheDocument();
     expect(
-      await screen.findByRole("link", { name: "Lewati ke konten" }),
+      screen.getByRole("link", { name: "Lewati ke konten" }),
     ).toBeInTheDocument();
   });
 });

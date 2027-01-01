@@ -3,7 +3,6 @@
 import Link from "next/link";
 
 import { useLanguageStore } from "@/app/store/use-language";
-import { Prompt } from "@/components/terminal/prompt";
 import { translations } from "@/config/translations";
 
 interface ErrorViewProps {
@@ -17,25 +16,22 @@ export function ErrorView({ kind, onRetry }: ErrorViewProps) {
   const isNotFound = kind === "notFound";
 
   return (
-    <div role={isNotFound ? undefined : "alert"}>
-      <Prompt as="h1">{isNotFound ? "cd /missing" : "run"}</Prompt>
-      <p className="mt-3 font-medium text-destructive">
+    <div role={isNotFound ? undefined : "alert"} className="space-y-4">
+      <h1 className="font-pixel text-2xl">
         {isNotFound ? t.notFoundTitle : t.errorTitle}
-      </p>
+      </h1>
       <p className="max-w-prose text-muted-foreground">
         {isNotFound ? t.notFoundDesc : t.errorDesc}
       </p>
-      <p className="mt-4 flex gap-5">
+      <p className="flex flex-wrap gap-4">
         {onRetry && (
-          <button
-            type="button"
-            onClick={onRetry}
-            className="hover:text-primary"
-          >
-            [{t.retry}]
+          <button type="button" onClick={onRetry} className="btn">
+            {t.retry}
           </button>
         )}
-        <Link href="/">[{t.home}]</Link>
+        <Link href="/" className="btn">
+          {t.home}
+        </Link>
       </p>
     </div>
   );
