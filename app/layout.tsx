@@ -1,27 +1,28 @@
 import "./globals.css";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Inter as FontSans } from "next/font/google";
-import localFont from "next/font/local";
+import { JetBrains_Mono, Silkscreen } from "next/font/google";
 
 import { Analytics } from "@/components/common/analytics";
 import { ThemeProvider } from "@/components/common/theme-provider";
-import { Toaster } from "@/components/ui/toaster";
+import { LangSync } from "@/components/terminal/lang-sync";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
-import { ModalProvider } from "@/providers/modal-provider";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics as AnalyticsVercel } from "@vercel/analytics/next";
 
-const fontSans = FontSans({
+const fontMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-mono",
+  display: "swap",
 });
 
-// Font files can be colocated inside of `pages`
-const fontHeading = localFont({
-  src: "../assets/fonts/CalSans-SemiBold.woff2",
-  variable: "--font-heading",
+// Pixel font for titles and labels only; body text stays in the mono font.
+const fontPixel = Silkscreen({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-pixel",
+  display: "swap",
 });
 
 interface RootLayoutProps {
@@ -106,23 +107,22 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <head />
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased",
-          fontSans.variable,
-          fontHeading.variable,
+          "min-h-screen bg-background font-mono antialiased",
+          fontMono.variable,
+          fontPixel.variable,
         )}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           themes={["light", "dark"]}
         >
+          <LangSync />
           {children}
           <Analytics />
           <SpeedInsights />
           <AnalyticsVercel />
-          <Toaster />
-          <ModalProvider />
         </ThemeProvider>
       </body>
       {GA_ID && <GoogleAnalytics gaId={GA_ID} />}

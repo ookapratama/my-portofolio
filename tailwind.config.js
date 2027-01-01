@@ -54,8 +54,10 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)", ...fontFamily.sans],
-        heading: ["var(--font-heading)", ...fontFamily.sans],
+        mono: ["var(--font-mono)", ...fontFamily.mono],
+        pixel: ["var(--font-pixel)", ...fontFamily.mono],
+        sans: ["var(--font-mono)", ...fontFamily.mono],
+        heading: ["var(--font-mono)", ...fontFamily.mono],
       },
       borderRadius: {
         lg: "var(--radius)",

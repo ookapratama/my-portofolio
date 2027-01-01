@@ -1,26 +1,11 @@
 import { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import Script from "next/script";
 
-import { AnimatedSection } from "@/components/common/animated-section";
-import { AnimatedText } from "@/components/common/animated-text";
-import { ClientPageWrapper } from "@/components/common/client-page-wrapper";
-import { Icons } from "@/components/common/icons";
-import ProjectCard from "@/components/experience/project-card";
-import SkillsCard from "@/components/skills/skills-card";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { featuredExperiences } from "@/config/experience";
-import { pagesConfig } from "@/config/pages";
+import { ContactSection } from "@/components/terminal/contact-section";
+import { ExperienceSection } from "@/components/terminal/experience-section";
+import { Hero } from "@/components/terminal/hero";
+import { ProjectsSection } from "@/components/terminal/projects-section";
 import { siteConfig } from "@/config/site";
-import { featuredSkills } from "@/config/skills";
-import { cn } from "@/lib/utils";
-// import ookaImg from "@/public/ooka2.jpg";
-// import ookaImg from "@/public/ooka1.webp";
-import ookaImg from "@/public/ooka3.webp";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
-import { LandingContent } from "@/components/common/landing-content";
 
 export const metadata: Metadata = {
   title: `Ooka Pratama | Developer Portfolio`,
@@ -47,7 +32,6 @@ export const metadata: Metadata = {
 };
 
 export default function IndexPage() {
-  // Structured data for personal portfolio
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -63,7 +47,6 @@ export default function IndexPage() {
     description: siteConfig.description,
   };
 
-  // Structured data for website
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -77,7 +60,7 @@ export default function IndexPage() {
   };
 
   return (
-    <ClientPageWrapper>
+    <>
       <Script
         id="schema-person"
         type="application/ld+json"
@@ -88,12 +71,10 @@ export default function IndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
-
-      <LandingContent
-        ookaImg={ookaImg}
-        featuredExperiences={featuredExperiences}
-        featuredSkills={featuredSkills}
-      />
-    </ClientPageWrapper>
+      <Hero />
+      <ProjectsSection />
+      <ExperienceSection />
+      <ContactSection />
+    </>
   );
 }

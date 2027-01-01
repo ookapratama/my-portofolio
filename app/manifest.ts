@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
       "Hi! I'm Ooka Pratama, a recent informatics graduate and fullstack developer, passionate about backend systems and modern web technology.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
+    background_color: "#0d0d0d",
     theme_color: "#000000",
     icons: [
       {

@@ -1,5 +1,22 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      ["/about", "/#experience"],
+      ["/work", "/#projects"],
+      ["/contact", "/#contact"],
+      ["/github", "/"],
+      ["/experience", "/#projects"],
+      ["/experience/:id", "/work/:id"],
+      ["/dashboard", "/"],
+      ["/contributions", "/"],
+      ["/skills", "/"],
+    ].map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       {
