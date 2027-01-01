@@ -47,6 +47,8 @@ const en = {
     description: "Description",
     pages: "Pages",
     techStack: "Tech Stack",
+    coverAlt: "Cover image of",
+    screenshotAlt: "Screenshot of",
   },
   errors: {
     notFoundTitle: "404: page not found",
@@ -129,6 +131,8 @@ const id: Translations = {
     description: "Deskripsi",
     pages: "Halaman",
     techStack: "Teknologi",
+    coverAlt: "Gambar sampul",
+    screenshotAlt: "Tangkapan layar",
   },
   errors: {
     notFoundTitle: "404: halaman tidak ditemukan",

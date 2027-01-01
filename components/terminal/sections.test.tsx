@@ -78,6 +78,21 @@ describe("ProjectsSection", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("should show a thumbnail on every card when expanded", async () => {
+    const user = userEvent.setup();
+    render(<ProjectsSection />);
+
+    await user.click(
+      screen.getByRole("button", { name: `Show all (${Experiences.length})` }),
+    );
+    const cards = within(
+      screen.getByRole("region", { name: "Projects" }),
+    ).getAllByRole("listitem");
+
+    expect(cards).toHaveLength(Experiences.length);
+    expect(cards.filter((card) => !card.querySelector("img"))).toEqual([]);
+  });
+
   it("translates the featured summaries", () => {
     useLanguageStore.setState({ language: "id" });
     render(<ProjectsSection />);

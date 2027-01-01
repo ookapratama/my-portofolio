@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 import { useLanguageStore } from "@/app/store/use-language";
@@ -10,7 +11,8 @@ import { translations } from "@/config/translations";
 import { useCurrentMonth } from "@/hooks/use-current-month";
 import { formatPeriod, projectDuration } from "@/lib/work";
 
-const BULLET = "before:mr-2 before:text-muted-foreground before:content-['-']";
+const BULLET =
+  "relative pl-5 before:absolute before:left-0 before:text-muted-foreground before:content-['-']";
 
 function ProjectLinks({ exp }: { exp: ExperienceInterface }) {
   const { language } = useLanguageStore();
@@ -34,17 +36,79 @@ function ProjectLinks({ exp }: { exp: ExperienceInterface }) {
   );
 }
 
+interface ImageLinkProps {
+  image: ExperienceInterface["companyLogoImg"];
+  alt: string;
+  sizes: string;
+  isEager?: boolean;
+}
+
+function ImageLink({ image, alt, sizes, isEager }: ImageLinkProps) {
+  const { language } = useLanguageStore();
+  const href = typeof image === "string" ? image : image.src;
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block border-2 border-border"
+    >
+      <Image
+        src={image}
+        alt={alt}
+        width={1280}
+        height={720}
+        sizes={sizes}
+        loading={isEager ? "eager" : "lazy"}
+        className="h-auto w-full"
+      />
+      <span className="sr-only">
+        {" "}
+        {translations[language].shell.newTab}
+      </span>
+    </a>
+  );
+}
+
+function PageImages({ title, images }: { title: string; images: string[] }) {
+  const { language } = useLanguageStore();
+  const t = translations[language].work;
+
+  if (images.length === 0) return null;
+
+  return (
+    <ul className="mt-3 grid items-start gap-4 sm:grid-cols-2">
+      {images.map((image, index) => (
+        <li key={image}>
+          <ImageLink
+            image={image}
+            alt={`${t.screenshotAlt} ${title} ${index + 1}`}
+            sizes="(min-width: 640px) 50vw, 100vw"
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function PageList({ pages }: { pages: ExperienceInterface["pagesInfoArr"] }) {
   return (
-    <ul className="space-y-4">
+    <ul className="space-y-8">
       {pages.map((page) => (
-        <li key={page.title} lang="en">
-          <h3 className="font-pixel text-base">{page.title}</h3>
+        <li key={page.title}>
+          <h3 lang="en" className="font-pixel text-base">
+            {page.title}
+          </h3>
           {page.description && (
-            <p className="max-w-prose text-muted-foreground">
+            <p
+              lang="en"
+              className="max-w-prose leading-relaxed text-muted-foreground"
+            >
               {page.description}
             </p>
           )}
+          <PageImages title={page.title} images={page.imgArr} />
         </li>
       ))}
     </ul>
@@ -88,14 +152,23 @@ export function WorkDetail({ id }: { id: string }) {
         · <span lang="en">{exp.category.join(" · ")}</span>
       </p>
       <ProjectLinks exp={exp} />
+      <div className="mt-6 max-w-prose">
+        <ImageLink
+          key={exp.id}
+          image={exp.companyLogoImg}
+          alt={`${t.coverAlt} ${exp.companyName}`}
+          sizes="(min-width: 768px) 65ch, 100vw"
+          isEager
+        />
+      </div>
 
       <Section title={t.description}>
-        <div lang="en" className="max-w-prose space-y-3">
+        <div lang="en" className="max-w-prose space-y-4 leading-relaxed">
           {exp.descriptionDetails.paragraphs.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
         </div>
-        <ul lang="en" className="mt-4 max-w-prose">
+        <ul lang="en" className="mt-4 max-w-prose space-y-2 leading-relaxed">
           {exp.descriptionDetails.bullets.map((bullet, index) => (
             <li key={index} className={BULLET}>
               {bullet}

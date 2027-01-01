@@ -30,28 +30,24 @@ const others = Experiences.filter(
 interface CardProps {
   project: ExperienceInterface;
   summary: ReactNode;
-  hasImage?: boolean;
   linkRef?: Ref<HTMLAnchorElement>;
 }
 
 function ProjectCard({
   project,
   summary,
-  hasImage,
   linkRef,
 }: CardProps) {
   return (
     <li className="card card-press">
-      {hasImage && typeof project.companyLogoImg === "string" && (
-        <Image
-          src={project.companyLogoImg}
-          alt=""
-          width={640}
-          height={360}
-          sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
-          className="mb-4 aspect-video w-full object-cover"
-        />
-      )}
+      <Image
+        src={project.companyLogoImg}
+        alt=""
+        width={640}
+        height={360}
+        sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+        className="mb-4 aspect-video w-full object-cover"
+      />
       <h3 className="font-pixel text-base">
         <Link ref={linkRef} href={`/work/${project.id}`} className="tap">
           {project.companyName}
@@ -86,7 +82,6 @@ export function ProjectsSection() {
             key={project.id}
             project={project}
             summary={t.summaries[summary]}
-            hasImage
           />
         ))}
         {isExpanded &&
